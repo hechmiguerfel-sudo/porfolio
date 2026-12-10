@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio professionnel — à personnaliser">
+  <title>Mon Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --panel2: #18233b;
+      --text: #f4f7ff;
+      --muted: #aab5ca;
+      --accent: #76e4c5;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #1b3150 0, transparent 32%), var(--bg);
+      color: var(--text); line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 800; letter-spacing: .08em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { min-height: 78vh; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 50px; padding: 80px 0; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.5rem); line-height: 1.03; margin: 18px 0; letter-spacing: -.05em; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 600px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-block; padding: 12px 19px; border-radius: 9px; font-weight: 700; border: 1px solid var(--line); }
+    .btn.primary { background: var(--accent); color: #07131a; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); transition: .2s; }
+    .photo-box { min-height: 340px; border: 1px dashed rgba(118,228,197,.55); border-radius: 24px; background: linear-gradient(145deg, #1b2944, #10182a); display: grid; place-items: center; text-align: center; padding: 25px; color: var(--muted); }
+    .photo-box strong { display: block; color: var(--accent); font-size: 1.1rem; }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 30px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 25px; }
+    .card h3 { margin-bottom: 10px; }
+    .card p, .muted { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .chip { border: 1px solid rgba(118,228,197,.3); color: var(--accent); background: rgba(118,228,197,.07); border-radius: 999px; padding: 7px 12px; font-size: .9rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(145deg, var(--panel2), var(--panel)); }
+    .project .placeholder { border: 1px dashed var(--line); border-radius: 10px; min-height: 90px; display: grid; place-items: center; color: #8492ab; margin-bottom: 18px; }
+    .project small { color: var(--accent); }
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+    .timeline-item p { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .edit-note { color: var(--muted); font-size: .85rem; margin-top: 22px; }
+    @media (max-width: 760px) {
+      nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 65px 0; }
+      .photo-box { min-height: 230px; }
+      .about-grid, .grid, .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PERSONNALISATION : remplace les textes entre crochets par tes informations. -->
+  <header>
+    <nav class="container">
+      <a class="logo" href="#accueil">MON<span>PORTFOLIO</span></a>
+      <div class="nav-links">
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#formation">Formation</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="accueil" style="border:0">
+        <div>
+          <div class="eyebrow">informatique de gestion Business computing</div>
+          <h1>Bonjour,<br>je suis <span>Mouhamed hechmi</span>.</h1>
+          <p>Je suis étudiant en **Business Computing à l’ESSEC Tunis**, passionné par le marketing digital, la gestion des réseaux sociaux et les nouvelles technologies. J’aime créer du contenu publicitaire attractif, explorer les outils basés sur l’intelligence artificielle et développer des stratégies marketing créatives. Mon objectif est d’aider les entreprises à renforcer leur présence en ligne, à mieux communiquer avec leur audience et à obtenir de meilleurs résultats grâce aux solutions digitales.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projets">Voir mes projets</a>
+            <a class="btn" href="#contact">Me contacter</a>
+          </div>
+          <p class="edit-note">Remplace les textes entre crochets par tes propres informations.</p>
+        </div>
+        <div class="photo-box">
+          <div><strong><img src="WhatsApp Image 2026-12-10 at 3.33.49 PM.jpeg"></strong></div>
+        </div>
+      </section>
+
+      <section id="apropos">
+        <div class="section-head"><div class="eyebrow">Qui suis-je ?</div><h2>À propos de moi</h2><p>I am a Business Computing student at ESSEC Tunis, passionate about Digital Marketing, technology, and business innovation."</p></div>
+        <div class="about-grid">
+          <article class="card"><h3>Mon profil</h3><p>Je suis un étudiant motivé et ambitieux en Business Computing à l'ESSEC Tunis. Je me considère comme une personne créative, curieuse et adaptable, qui aime apprendre de nouvelles technologies et découvrir des idées innovantes.
+
+Je m'intéresse particulièrement au marketing digital, à la publicité sur les réseaux sociaux, au design graphique et à l'intelligence artificielle. J'aime travailler sur des projets créatifs, développer mes compétences et trouver de nouvelles solutions.
+
+Mon objectif est de construire une carrière dans le domaine du marketing digital et d'aider les entreprises à développer leur activité grâce à des stratégies numériques créatives et efficaces.</p></article>
+          <article class="card"><h3>Ce que je recherche</h3><p>Je suis ouvert aux opportunités de stage, de collaboration et aux projets freelance dans le domaine du marketing digital, de la gestion des réseaux sociaux et de la création de contenu. Je souhaite mettre en pratique mes compétences, acquérir de nouvelles expériences et contribuer au développement digital des entreprises.</p></article>
+        </div>
+      </section>
+
+      <section id="competences">
+        <div class="section-head"><div class="eyebrow">Mon savoir-faire</div><h2>Compétences</h2><p>**Outils et logiciels :**
+- Canva : création de visuels et de contenus publicitaires.
+- Meta Business Suite : gestion des pages et des publications sur Facebook et Instagram.
+- ChatGPT et outils d’IA : création de contenu et génération d’idées marketing.
+- Microsoft Word, Excel et PowerPoint.
+
+**Compétences :**
+- Marketing digital et publicité sur les réseaux sociaux.
+- Community Management.
+- Création de contenu publicitaire.
+- Design graphique.
+- Communication avec les clients.
+- Créativité, organisation et travail en équipe.</p></div>
+        <div class="card">
+          <div class="chips">
+            <span class="chip">Marketing digital</span><span class="chip">Gestion des réseaux sociaux (Community Management)</span><span class="chip">Data analyst</span><span class="chip">[Outil 01]</span><span class="chip">[Outil 02]</span><span class="chip">Francais(B1) et Anglais(A2)</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projets">
+        <div class="section-head"><div class="eyebrow">Ce que j'ai réalisé</div><h2>Mes projets</h2><p>[Présente tes réalisations personnelles, universitaires ou professionnelles.]</p></div>
+        <div class="grid">
+          <article class="card project"><div><div class="placeholder">[Image / aperçu du projet 1]</div><small>[Catégorie]</small><h3>[Nom du projet 1]</h3><p class="muted">[Description courte : objectif, ton rôle et résultat.]</p></div><a class="muted" href="#">[Lien du projet ↗]</a></article>
+          <article class="card project"><div><div class="placeholder">[Image / aperçu du projet 2]</div><small>[Catégorie]</small><h3>[Nom du projet 2]</h3><p class="muted">[Description courte : objectif, ton rôle et résultat.]</p></div><a class="muted" href="#">[Lien du projet ↗]</a></article>
+          <article class="card project"><div><div class="placeholder">[Image / aperçu du projet 3]</div><small>[Catégorie]</small><h3>[Nom du projet 3]</h3><p class="muted">[Description courte : objectif, ton rôle et résultat.]</p></div><a class="muted" href="#">[Lien du projet ↗]</a></article>
+        </div>
+      </section>
+
+      <section id="formation">
+        <div class="section-head"><div class="eyebrow">Mon parcours</div><h2>Formation & expériences</h2><p>[Ajoute tes études, formations, stages et expériences.]</p></div>
+        <div class="card timeline">
+          <div class="timeline-item"><h3>[Diplôme / formation]</h3><p>[Établissement] · [Année]</p><p>[Détails ou matières importantes.]</p></div>
+          <div class="timeline-item"><h3>[Stage / expérience]</h3><p>[Entreprise / organisme] · [Période]</p><p>[Tes missions et ce que tu as appris.]</p></div>
+          <div class="timeline-item"><h3>[Certificat / formation complémentaire]</h3><p>[Organisme] · [Année]</p><p>[Description courte.]</p></div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-head"><div class="eyebrow">Parlons ensemble</div><h2>Contact</h2><p>[Une petite phrase pour inviter les visiteurs à te contacter.]</p></div>
+        <div class="contact-grid">
+          <div class="card">
+            <div class="contact-item"><strong>Email</strong><p class="muted">mohamedhechmiguerfel@gmail.com</p></div>
+            <div class="contact-item"><strong>Téléphone</strong><p class="muted">29362603</p></div>
+            <div class="contact-item"><strong>Localisation</strong><p class="muted">Megrine,Ben arous, tunisia</p></div>
+          </div>
+          <div class="card">
+            <div class="contact-item"><strong>LinkedIn</strong><p class="muted">Mouhamed hechmi Guerfel</p></div>
+            <div class="contact-item"><strong>Instagram / Behance / GitHub</strong><p class="muted"></p></div>
+            <div class="contact-item"><strong>Disponibilité</strong><p class="muted">Disponible </p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="container">© <span id="year"></span> guerfel — Portfolio personnel</div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
